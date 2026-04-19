@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "${id}",
+  "version": "${version}",
+  "name": "${name}",
+  "description": "${description}",
+  "authors": ["RedLife"],
+  "contributors": ["Souldbminer", "Tellinq"],
+  "contact": {
+    "homepage": "${modrinth}",
+    "sources": "${source}",
+    "issues": "${issues}"
+  },
+  "license": "${license}",
+  "icon": "assets/${id}/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "com.redsmods.sound_physics_perfected.SoundPhysicsPerfected"
+    ],
+    "modmenu": [
+      "com.redsmods.sound_physics_perfected.config.ModMenuIntegration"
+    ],
+    "voicechat": [
+      "com.redsmods.sound_physics_perfected.integration.SVC"
+    ]
+  },
+  "mixins": [
+    "sound_physics_perfected.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "${mcdep}",
+    "java": ">=25",
+    "fabric-api": "*",
+    "yet_another_config_lib_v3": ">=3.9.3"
+  },
+  "suggests": {
+    "voicechat": ">=${voicechat_api_version}",
+    "modmenu": ">=18.0.0-alpha.8"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.discord": "${discord}",
+        "modmenu.modrinth": "${modrinth}"
+      },
+      "update_checker": true
+    }
+  }
+}
